@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#030712">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ZIRH">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>🛡️ ZIRH - Ultra Xavfsiz Fayl Shifrlagichi</title>
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23111827' width='180' height='180'/><text x='50%' y='50%' font-size='90' fill='%2338bdf8' text-anchor='middle' dominant-baseline='middle' font-weight='bold'>🛡️</text></svg>">
+    <style>
+        :root {
+            --bg-color: #030712;
+            --container-bg: #111827;
+            --accent-color: #38bdf8;
+            --text-color: #f3f4f6;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        html {
+            height: 100%;
+            width: 100%;
+            position: fixed;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #0f172a 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100vw;
+            height: 100vh;
+            padding: 0;
+            overflow: hidden;
+            position: fixed;
+            -webkit-font-smoothing: antialiased;
+            -webkit-user-select: none;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        input[type="file"]::-webkit-file-upload-button {
+            -webkit-appearance: none;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .container {
+            background-color: var(--container-bg);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.1);
+            width: 100%;
+            max-width: 550px;
+            border: 1px solid #1f2937;
+            flex-shrink: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 32px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .subtitle-desc {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #1f2937;
+            color: #9ca3af;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #7dd3fc 100%);
+            color: #030712;
+        }
+
+        .tab-btn:active:not(.active) {
+            transform: scale(0.98);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #374151;
+            background-color: #1f2937;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .pass-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: #253346;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .drop-zone {
+            background: linear-gradient(135deg, #1f2937 0%, #253346 100%);
+            border: 2px dashed var(--accent-color);
+            border-radius: 14px;
+            padding: 35px 20px;
+            margin-bottom: 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-align: center;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .drop-zone:active {
+            transform: scale(0.98);
+        }
+
+        .drop-zone:hover {
+            background: linear-gradient(135deg, #253346 0%, #2d3e52 100%);
+            border-color: #7dd3fc;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+        }
+
+        .drop-zone.dragover {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+        }
+
+        .drop-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .drop-text {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 14px;
+            display: block;
+        }
+
+        .drop-text-small {
+            color: #9ca3af;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-info {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--success-color);
+            word-break: break-word;
+            background-color: rgba(16, 185, 129, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--success-color);
+            white-space: normal;
+            line-height: 1.4;
+        }
+
+        .file-info.empty {
+            display: none;
+        }
+
+        .buttons-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-appearance: none;
+            appearance: none;
+            border-radius: 10px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .btn-encrypt {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            grid-column: 1;
+        }
+
+        .btn-encrypt:hover:not(:disabled) {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-decrypt {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+            grid-column: 2;
+        }
+
+        .btn-decrypt:hover:not(:disabled) {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            color: white;
+            grid-column: 1 / -1;
+            display: none;
+        }
+
+        .btn-reset:hover:not(:disabled) {
+            background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+            box-shadow: 0 8px 20px rgba(107, 114, 128, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .progress-container {
+            margin-top: 18px;
+            display: none;
+            padding: 18px;
+            background-color: #1f2937;
+            border-radius: 12px;
+            border: 1px solid #374151;
+        }
+
+        .progress-info {
+            margin-bottom: 12px;
+            font-size: 11px;
+            color: #9ca3af;
+            word-break: break-word;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #374151;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 11px;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color) 0%, #7dd3fc 100%);
+            transition: width 0.2s linear;
+            border-radius: 10px;
+        }
+
+        .status-text {
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--accent-color);
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        .status-text.success {
+            color: var(--success-color);
+        }
+
+        .status-text.error {
+            color: var(--error-color);
+        }
+
+        .status-text.warning {
+            color: var(--warning-color);
+        }
+
+        .progress-percent {
+            font-size: 12px;
+            color: #9ca3af;
+            text-align: center;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .speed-info {
+            font-size: 10px;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .info-box {
+            background-color: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: #9ca3af;
+            line-height: 1.5;
+        }
+
+        .info-box strong {
+            color: var(--accent-color);
+        }
+
+        /* iOS & Android Specific Fixes */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                padding-bottom: max(10px, env(safe-area-inset-bottom));
+            }
+            
+            .container {
+                padding-bottom: max(30px, calc(30px + env(safe-area-inset-bottom)));
+            }
+
+            .pass-input {
+                font-size: 16px;
+            }
+
+            input {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+                border-radius: 16px;
+                margin: 0 10px;
+            }
+
+            h1 {
+                font-size: 26px;
+                letter-spacing: 2px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .drop-zone {
+                padding: 25px 15px;
+                min-height: 120px;
+            }
+
+            .drop-icon {
+                font-size: 32px;
+            }
+
+            .drop-text {
+                font-size: 13px;
+            }
+
+            .drop-text-small {
+                font-size: 11px;
+            }
+
+            .btn {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+
+            .tabs {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+
+            .tab-btn {
+                font-size: 12px;
+                padding: 9px 10px;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .container {
+                padding: 18px 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 5px;
+            }
+
+            .drop-zone {
+                padding: 20px 12px;
+                min-height: 100px;
+            }
+
+            .drop-icon {
+                font-size: 28px;
+                margin-bottom: 5px;
+            }
+
+            .btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--container-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #1f2937;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content h3 {
+            color: var(--accent-color);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .modal-content p {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .modal-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .modal-btn-cancel {
+            background-color: #374151;
+            color: #9ca3af;
+        }
+
+        .modal-btn-confirm {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #7dd3fc 100%);
+            color: #030712;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ ZIRH</h1>
+            <div class="subtitle">Ultra Xavfsiz Fayl Shifrlagichi</div>
+            <div class="subtitle-desc">AES-256-GCM + PBKDF2</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('encrypt')">🔒 SHIFRLASH</button>
+            <button class="tab-btn" onclick="switchTab('decrypt')">🔓 OCHISH</button>
+        </div>
+
+        <!-- ENCRYPT TAB -->
+        <div id="encrypt" class="tab-content active">
+            <div class="input-group">
+                <label for="encryptPass">🔐 Yangi Parol:</label>
+                <input 
+                    type="password" 
+                    id="encryptPass" 
+                    class="pass-input" 
+                    placeholder="Min 4 ta belgini kiriting"
+                    minlength="4"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="drop-zone" id="dropZoneEncrypt" onclick="document.getElementById('fileSelectEncrypt').click()">
+                <span class="drop-icon">📁</span>
+                <span class="drop-text">FAYLNI TANLANG</span>
+                <span class="drop-text-small">Yoki Surib Qoldiring</span>
+                <input type="file" id="fileSelectEncrypt" class="file-input" onchange="fileSelectedEncrypt(this)">
+                <div class="file-info empty" id="fileDetailsEncrypt"></div>
+            </div>
+
+            <button class="btn btn-encrypt" id="encryptBtn" onclick="startProcess(true)" style="width: 100%;">
+                <span>🔒</span>
+                <span>SHIFRLASH</span>
+            </button>
+        </div>
+
+        <!-- DECRYPT TAB -->
+        <div id="decrypt" class="tab-content">
+            <div class="input-group">
+                <label for="decryptPass">🔓 Parolni Kiriting:</label>
+                <input 
+                    type="password" 
+                    id="decryptPass" 
+                    class="pass-input" 
+                    placeholder="Shifrlangan faylning parolini kiriting"
+                    minlength="4"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="drop-zone" id="dropZoneDecrypt" onclick="document.getElementById('fileSelectDecrypt').click()">
+                <span class="drop-icon">🔐</span>
+                <span class="drop-text">SHIFRLANGAN FAYLNI TANLANG</span>
+                <span class="drop-text-small">(.zirh fayli yoki boshqa)</span>
+                <input type="file" id="fileSelectDecrypt" class="file-input" onchange="fileSelectedDecrypt(this)">
+                <div class="file-info empty" id="fileDetailsDecrypt"></div>
+            </div>
+
+            <button class="btn btn-decrypt" id="decryptBtn" onclick="startProcess(false)" style="width: 100%;">
+                <span>🔓</span>
+                <span>OCHISH</span>
+            </button>
+        </div>
+
+        <div class="progress-container" id="progBox">
+            <div class="progress-info" id="progressInfo"></div>
+            <div class="progress-bar"><div class="progress-fill" id="progBar"></div></div>
+            <div class="progress-percent"><span id="progressPercent">0</span>%</div>
+            <div class="status-text" id="statusMessage">Jarayon boshlanmoqda...</div>
+            <div class="speed-info" id="speedInfo"></div>
+        </div>
+
+        <button class="btn btn-reset" id="resetBtn" onclick="resetForm()" style="width: 100%; display: none;">
+            <span>🔄</span>
+            <span>QAYTA BOSHLASH</span>
+        </button>
+    </div>
+</div>
+
+<!-- MODAL DIALOGS -->
+<div id="warningModal" class="modal">
+    <div class="modal-content">
+        <h3>⚠️ Ogohlantirish</h3>
+        <p id="warningText"></p>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-cancel" onclick="closeModal()">BEKOR QILISH</button>
+            <button class="modal-btn modal-btn-confirm" onclick="confirmAction()">DAVOM ETISH</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    'use strict';
+
+    let currentFile = null;
+    let isProcessing = false;
+    let currentTab = 'encrypt';
+    const CHUNK_SIZE = 1024 * 256; // 256KB - Memory efficient
+    const MAX_FILE_SIZE = 2 * 1024 * 1024 * 1024; // 2GB max
+    let pendingAction = null;
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tab).classList.add('active');
+        document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+        resetForm();
+    }
+
+    function fileSelectedEncrypt(input) {
+        if (input.files.length > 0) {
+            const file = input.files[0];
+            if (file.size > MAX_FILE_SIZE) {
+                showWarning(`Fayl juda katta! Maksimum: ${formatFileSize(MAX_FILE_SIZE)}`);
+                input.value = '';
+                return;
+            }
+            currentFile = file;
+            const fileInfo = document.getElementById('fileDetailsEncrypt');
+            fileInfo.classList.remove('empty');
+            fileInfo.innerText = `✅ ${file.name}\n📦 ${formatFileSize(file.size)}`;
+        }
+    }
+
+    function fileSelectedDecrypt(input) {
+        if (input.files.length > 0) {
+            const file = input.files[0];
+            if (file.size > MAX_FILE_SIZE) {
+                showWarning(`Fayl juda katta! Maksimum: ${formatFileSize(MAX_FILE_SIZE)}`);
+                input.value = '';
+                return;
+            }
+            currentFile = file;
+            const fileInfo = document.getElementById('fileDetailsDecrypt');
+            fileInfo.classList.remove('empty');
+            fileInfo.innerText = `✅ ${file.name}\n📦 ${formatFileSize(file.size)}`;
+        }
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+    }
+
+    async function getCryptoKey(password) {
+        try {
+            const encoder = new TextEncoder();
+            const passwordBuffer = encoder.encode(password);
+            const passwordHash = await crypto.subtle.digest('SHA-256', passwordBuffer);
+            
+            const baseKey = await crypto.subtle.importKey(
+                'raw',
+                passwordHash,
+                'PBKDF2',
+                false,
+                ['deriveKey']
+            );
+
+            const salt = encoder.encode("ZirhSecureSalt2024XavfsizShifrlagich");
+
+            return await crypto.subtle.deriveKey(
+                {
+                    name: 'PBKDF2',
+                    salt: salt,
+                    iterations: 500000,
+                    hash: 'SHA-256'
+                },
+                baseKey,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+        } catch (e) {
+            throw new Error("Parol tayyorlashda xato: " + e.message);
+        }
+    }
+
+    function generateRandomIV() {
+        return crypto.getRandomValues(new Uint8Array(12));
+    }
+
+    function showWarning(message) {
+        document.getElementById('warningText').innerText = message;
+        document.getElementById('warningModal').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('warningModal').classList.remove('show');
+        pendingAction = null;
+    }
+
+    function confirmAction() {
+        closeModal();
+        if (pendingAction) {
+            pendingAction();
+        }
+    }
+
+    async function startProcess(isEncrypt) {
+        const passwordId = isEncrypt ? 'encryptPass' : 'decryptPass';
+        const password = document.getElementById(passwordId).value;
+
+        if (password.length < 4) {
+            showWarning("❌ Parol minimum 4 ta belgidan iborat bo'lishi kerak!");
+            return;
+        }
+
+        if (!currentFile) {
+            showWarning("❌ Iltimos, fayl tanlang!");
+            return;
+        }
+
+        isProcessing = true;
+        document.getElementById('encryptBtn').disabled = true;
+        document.getElementById('decryptBtn').disabled = true;
+
+        const status = document.getElementById('statusMessage');
+        const bar = document.getElementById('progBar');
+        const percentText = document.getElementById('progressPercent');
+        const progBox = document.getElementById('progBox');
+        const speedInfo = document.getElementById('speedInfo');
+        const progressInfo = document.getElementById('progressInfo');
+        
+        progBox.style.display = 'block';
+        status.className = 'status-text';
+        status.innerText = isEncrypt ? "⏳ Shifrlanimoqda..." : "⏳ Ochilmoqda...";
+
+        const startTime = Date.now();
+        let processedBytes = 0;
+
+        try {
+            const key = await getCryptoKey(password);
+            let offset = 0;
+            const outputChunks = [];
+            let metadata = null;
+            let iv = null;
+
+            if (isEncrypt) {
+                // SHIFRLASH JARAYONI
+                iv = generateRandomIV();
+                outputChunks.push(iv);
+
+                metadata = {
+                    name: currentFile.name,
+                    size: currentFile.size,
+                    type: currentFile.type,
+                    timestamp: Date.now()
+                };
+
+                const metaJson = JSON.stringify(metadata);
+                const metaBytes = new TextEncoder().encode(metaJson);
+                const metaBuffer = new DataView(new ArrayBuffer(4));
+                metaBuffer.setUint32(0, metaBytes.length, true);
+
+                try {
+                    const encryptedMeta = await crypto.subtle.encrypt(
+                        { name: 'AES-GCM', iv: iv },
+                        key,
+                        metaBytes
+                    );
+
+                    outputChunks.push(new Uint8Array(metaBuffer.buffer));
+                    outputChunks.push(new Uint8Array(encryptedMeta));
+                } catch (e) {
+                    throw new Error("Metametalarni shifrlashda xato: " + e.message);
+                }
+
+                progressInfo.innerText = `Shifrlash: 0% | ${formatFileSize(0)} / ${formatFileSize(currentFile.size)}`;
+
+                while (offset < currentFile.size) {
+                    const chunk = currentFile.slice(offset, offset + CHUNK_SIZE);
+                    const chunkBuffer = await chunk.arrayBuffer();
+
+                    try {
+                        const encryptedChunk = await crypto.subtle.encrypt(
+                            { name: 'AES-GCM', iv: iv },
+                            key,
+                            chunkBuffer
+                        );
+
+                        outputChunks.push(new Uint8Array(encryptedChunk));
+                    } catch (e) {
+                        throw new Error("Faylni shifrlashda xato: " + e.message);
+                    }
+
+                    offset += CHUNK_SIZE;
+                    processedBytes = offset;
+
+                    const percent = Math.min(100, Math.round((offset / currentFile.size) * 100));
+                    bar.style.width = percent + '%';
+                    percentText.innerText = percent;
+                    progressInfo.innerText = `Shifrlash: ${percent}% | ${formatFileSize(processedBytes)} / ${formatFileSize(currentFile.size)}`;
+
+                    const elapsed = (Date.now() - startTime) / 1000;
+                    if (elapsed > 0) {
+                        const speed = (processedBytes / 1024 / 1024) / elapsed;
+                        speedInfo.innerText = `Tezlik: ${speed.toFixed(1)} MB/s | Vaqt: ${Math.ceil(elapsed)}s`;
+                    }
+
+                    await new Promise(resolve => setTimeout(resolve, 0));
+                }
+            } else {
+                // OCHISH JARAYONI
+                try {
+                    const firstChunkSize = Math.min(currentFile.size, CHUNK_SIZE * 2);
+                    const firstChunk = await currentFile.slice(0, firstChunkSize).arrayBuffer();
+                    const view = new Uint8Array(firstChunk);
+
+                    // IV o'qish (12 bayt)
+                    if (firstChunk.byteLength < 16) {
+                        throw new Error("Fayl noto'g'ri: Shifrlangan fayl juda kichik");
+                    }
+
+                    iv = view.slice(0, 12);
+                    
+                    // Metametalar o'lchamini o'qish
+                    const metaLengthView = new DataView(firstChunk.slice(12, 16));
+                    const metaLength = metaLengthView.getUint32(0, true);
+
+                    if (metaLength > 10000) {
+                        throw new Error("Fayl noto'g'ri: Metametalar juda katta");
+                    }
+
+                    const encryptedMetaStart = 16;
+                    const encryptedMetaEnd = encryptedMetaStart + metaLength;
+
+                    if (firstChunk.byteLength < encryptedMetaEnd) {
+                        throw new Error("Fayl noto'g'ri: Shifrlangan metametalar juda kichik");
+                    }
+
+                    const encryptedMeta = firstChunk.slice(encryptedMetaStart, encryptedMetaEnd);
+
+                    let decryptedMetaBuffer;
+                    try {
+                        decryptedMetaBuffer = await crypto.subtle.decrypt(
+                            { name: 'AES-GCM', iv: iv },
+                            key,
+                            encryptedMeta
+                        );
+                    } catch (e) {
+                        throw new Error("❌ Parol noto'g'ri yoki fayl buzilgan!");
+                    }
+
+                    const metaJson = new TextDecoder().decode(decryptedMetaBuffer);
+                    metadata = JSON.parse(metaJson);
+
+                    offset = encryptedMetaEnd;
+                    progressInfo.innerText = `Ochish: 0% | ${formatFileSize(0)} / ${formatFileSize(currentFile.size)}`;
+
+                    while (offset < currentFile.size) {
+                        const chunk = currentFile.slice(offset, Math.min(offset + CHUNK_SIZE, currentFile.size));
+                        const chunkBuffer = await chunk.arrayBuffer();
+
+                        let decryptedChunk;
+                        try {
+                            decryptedChunk = await crypto.subtle.decrypt(
+                                { name: 'AES-GCM', iv: iv },
+                                key,
+                                chunkBuffer
+                            );
+                        } catch (e) {
+                            throw new Error("❌ Parol noto'g'ri yoki fayl buzilgan!");
+                        }
+
+                        outputChunks.push(new Uint8Array(decryptedChunk));
+
+                        offset += CHUNK_SIZE;
+                        processedBytes = offset;
+
+                        const percent = Math.min(100, Math.round((offset / currentFile.size) * 100));
+                        bar.style.width = percent + '%';
+                        percentText.innerText = percent;
+                        progressInfo.innerText = `Ochish: ${percent}% | ${formatFileSize(processedBytes)} / ${formatFileSize(currentFile.size)}`;
+
+                        const elapsed = (Date.now() - startTime) / 1000;
+                        if (elapsed > 0) {
+                            const speed = (processedBytes / 1024 / 1024) / elapsed;
+                            speedInfo.innerText = `Tezlik: ${speed.toFixed(1)} MB/s | Vaqt: ${Math.ceil(elapsed)}s`;
+                        }
+
+                        await new Promise(resolve => setTimeout(resolve, 0));
+                    }
+                } catch (e) {
+                    throw e;
+                }
+            }
+
+            // FAYLNI YUKLASH
+            try {
+                const finalBlob = new Blob(outputChunks, { type: 'application/octet-stream' });
+                const downloadLink = document.createElement('a');
+                downloadLink.href = URL.createObjectURL(finalBlob);
+
+                if (isEncrypt) {
+                    downloadLink.download = currentFile.name + '.zirh';
+                } else {
+                    downloadLink.download = metadata && metadata.name ? metadata.name : 'decrypted_file';
+                }
+
+                // Android va iOS uchun
+                if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(finalBlob);
+                    link.download = downloadLink.download;
+                    link.style.display = 'none';
+                    document.body.appendChild(link);
+                    link.click();
+                    setTimeout(() => {
+                        document.body.removeChild(link);
+                        URL.revokeObjectURL(link.href);
+                    }, 100);
+                } else {
+                    downloadLink.click();
+                    setTimeout(() => {
+                        URL.revokeObjectURL(downloadLink.href);
+                    }, 100);
+                }
+            } catch (e) {
+                throw new Error("Faylni yuklab olishda xato: " + e.message);
+            }
+
+            status.className = 'status-text success';
+            status.innerText = '✅ Tayyorlandi! Yuklab olinmoqda...';
+            percentText.innerText = '100';
+            bar.style.width = '100%';
+
+            const totalTime = (Date.now() - startTime) / 1000;
+            speedInfo.innerText = `Umumiy vaqt: ${totalTime.toFixed(1)}s | O'lcham: ${formatFileSize(processedBytes)}`;
+
+            document.getElementById('resetBtn').style.display = 'flex';
+
+        } catch (e) {
+            console.error('Xatolik:', e);
+            status.className = 'status-text error';
+            status.innerText = '❌ ' + e.message;
+            speedInfo.innerText = '';
+        } finally {
+            isProcessing = false;
+            document.getElementById('encryptBtn').disabled = false;
+            document.getElementById('decryptBtn').disabled = false;
+        }
+    }
+
+    function resetForm() {
+        document.getElementById('encryptPass').value = '';
+        document.getElementById('decryptPass').value = '';
+        document.getElementById('fileSelectEncrypt').value = '';
+        document.getElementById('fileSelectDecrypt').value = '';
+        
+        document.getElementById('fileDetailsEncrypt').classList.add('empty');
+        document.getElementById('fileDetailsEncrypt').innerText = '';
+        document.getElementById('fileDetailsDecrypt').classList.add('empty');
+        document.getElementById('fileDetailsDecrypt').innerText = '';
+        
+        document.getElementById('progBar').style.width = '0%';
+        document.getElementById('progressPercent').innerText = '0';
+        document.getElementById('progBox').style.display = 'none';
+        document.getElementById('resetBtn').style.display = 'none';
+        document.getElementById('speedInfo').innerText = '';
+        document.getElementById('progressInfo').innerText = '';
+        
+        currentFile = null;
+    }
+
+    // DRAG & DROP - ENCRYPT
+    const dropZoneEncrypt = document.getElementById('dropZoneEncrypt');
+    dropZoneEncrypt.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZoneEncrypt.classList.add('dragover');
+    });
+    dropZoneEncrypt.addEventListener('dragleave', () => {
+        dropZoneEncrypt.classList.remove('dragover');
+    });
+    dropZoneEncrypt.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZoneEncrypt.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) {
+            const input = document.getElementById('fileSelectEncrypt');
+            input.files = e.dataTransfer.files;
+            fileSelectedEncrypt(input);
+        }
+    });
+
+    // DRAG & DROP - DECRYPT
+    const dropZoneDecrypt = document.getElementById('dropZoneDecrypt');
+    dropZoneDecrypt.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZoneDecrypt.classList.add('dragover');
+    });
+    dropZoneDecrypt.addEventListener('dragleave', () => {
+        dropZoneDecrypt.classList.remove('dragover');
+    });
+    dropZoneDecrypt.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZoneDecrypt.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) {
+            const input = document.getElementById('fileSelectDecrypt');
+            input.files = e.dataTransfer.files;
+            fileSelectedDecrypt(input);
+        }
+    });
+
+    // KEYBOARD EVENTS
+    document.getElementById('encryptPass').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && currentFile && !isProcessing && currentTab === 'encrypt') {
+            startProcess(true);
+        }
+    });
+
+    document.getElementById('decryptPass').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && currentFile && !isProcessing && currentTab === 'decrypt') {
+            startProcess(false);
+        }
+    });
+
+    // PREVENT TEXT SELECTION
+    document.querySelectorAll('.btn, .tab-btn').forEach(btn => {
+        btn.addEventListener('selectstart', (e) => e.preventDefault());
+        btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+
+    // VIEWPORT FIX
+    window.addEventListener('orientationchange', () => {
+        document.documentElement.style.height = window.innerHeight + 'px';
+    });
+
+</script>
+
+</body>
+</html>
